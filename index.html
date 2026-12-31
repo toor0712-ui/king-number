@@ -1,161 +1,180 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KING Number - Temporary SMS</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #0b1220;
-      color: #f8fafc;
-    }
-    header {
-      padding: 22px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #111c30;
-      border-bottom: 1px solid #26344a;
-    }
-    .logo { font-size: 25px; font-weight: bold; }
-    .logo span { color: #38bdf8; }
-    .hero {
-      text-align: center;
-      padding: 65px 20px 35px;
-    }
-    .hero h1 { font-size: 38px; margin-bottom: 12px; }
-    .hero p { color: #aab8cc; line-height: 1.6; }
-    .container {
-      max-width: 850px;
-      margin: auto;
-      padding: 20px;
-    }
-    .panel {
-      background: #162238;
-      border: 1px solid #293b56;
-      border-radius: 15px;
-      padding: 25px;
-      margin-bottom: 22px;
-    }
-    h2 { margin-top: 0; font-size: 21px; }
-    select, button {
-      padding: 13px;
-      border-radius: 8px;
-      border: 0;
-      font-size: 15px;
-    }
-    select {
-      width: 100%;
-      margin: 12px 0;
-      background: #0b1220;
-      color: white;
-      border: 1px solid #34445e;
-    }
-    button {
-      background: #0284c7;
-      color: white;
-      cursor: pointer;
-      font-weight: bold;
-    }
-    button:hover { background: #0369a1; }
-    .number {
-      font-size: 23px;
-      font-weight: bold;
-      color: #38bdf8;
-      margin: 15px 0;
-    }
-    .muted { color: #9aabc1; line-height: 1.6; }
-    .message {
-      background: #0b1220;
-      padding: 15px;
-      border-radius: 9px;
-      color: #aab8cc;
-      margin-top: 15px;
-    }
-    footer {
-      text-align: center;
-      padding: 30px;
-      color: #8291a8;
-    }
-    @media(max-width: 600px) {
-      .hero h1 { font-size: 29px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>KING Number - Temporary SMS (Demo)</title>
+<meta name="description" content="A demo of KING Number, a planned temporary SMS service. Sample numbers and messages only.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, sans-serif; background: #0d0f2b; color: #eef; padding: 24px 16px; line-height: 1.5; }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { text-align: center; font-size: 2.2rem; }
+  h1 span { color: #a970ff; }
+  h2 { font-size: 1.3rem; margin-bottom: 8px; }
+  .sub { text-align: center; color: #aab; margin-bottom: 16px; }
+  .demo { border: 1px solid #ffc93c; color: #ffc93c; border-radius: 10px; padding: 10px; text-align: center; margin-bottom: 16px; }
+  .card { background: #181b45; border: 1px solid #34387a; border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+  select, #number { width: 100%; padding: 14px; font-size: 1.05rem; text-align: center; background: #0d0f2b; color: #fff; border: 1px dashed #a970ff; border-radius: 10px; }
+  #number { margin-top: 10px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  button { flex: 1; min-width: 120px; padding: 11px; border: 0; border-radius: 10px; background: #7c3aed; color: #fff; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  button.danger { background: transparent; border: 1px solid #f87171; color: #fca5a5; }
+  .item { display: block; width: 100%; text-align: left; background: #0d0f2b; border-radius: 10px; padding: 11px; margin-top: 8px; font-weight: 400; }
+  .note { font-size: .85rem; color: #aab; text-align: center; margin-top: 8px; }
+  ul { padding-left: 20px; }
+  summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+  details p { color: #aab; }
+  footer { margin-top: 24px; font-size: .85rem; color: #aab; text-align: center; }
+</style>
 </head>
 <body>
+<main>
+  <h1>👑 KING <span>Number</span></h1>
+  <p class="sub">Temporary phone numbers for SMS</p>
+  <p class="demo"><strong>Demo only.</strong> These numbers and messages are samples. They cannot receive real SMS.</p>
 
-<header>
-  <div class="logo">KING <span>NUMBER</span></div>
-  <div>Temporary SMS</div>
-</header>
-
-<section class="hero">
-  <h1>Temporary Phone Numbers</h1>
-  <p>Explore the KING Number SMS platform.</p>
-</section>
-
-<main class="container">
-  <section class="panel">
-    <h2>🌍 Choose a Country</h2>
-    <select id="country">
-      <option value="">Select a country</option>
-      <option>United States</option>
-      <option>United Kingdom</option>
-      <option>Canada</option>
-      <option>Pakistan</option>
-      <option>Germany</option>
-      <option>France</option>
-    </select>
-    <button onclick="showSelection()">Continue</button>
-    <p id="status" class="muted"></p>
-  </section>
-
-  <section class="panel">
-    <h2>📱 Your SMS Inbox</h2>
-    <p class="muted">
-      Connect an authorized SMS provider to receive messages
-      on real phone numbers.
-    </p>
-    <div class="message" id="inbox">
-      No SMS messages yet. This is a website preview.
+  <div class="card">
+    <select id="country" aria-label="Country"></select>
+    <input id="number" readonly placeholder="Your sample number" aria-label="Sample number">
+    <div class="buttons">
+      <button id="get">Get sample number</button>
+      <button id="copy" disabled>Copy</button>
+      <button id="send" disabled>Show sample SMS</button>
     </div>
-    <p class="muted">
-      Real numbers and messages are not connected yet.
-    </p>
-  </section>
+    <p class="note" id="status" role="status"></p>
+  </div>
 
-  <section class="panel">
-    <h2>🔒 Privacy & Safety</h2>
-    <p class="muted">
-      Never use temporary numbers for sensitive accounts,
-      banking, or private verification codes. Do not share
-      messages or codes belonging to other people.
-    </p>
-  </section>
+  <div class="card">
+    <h2>Inbox (sample)</h2>
+    <div id="inbox"></div>
+  </div>
+
+  <div class="card">
+    <h2>My numbers</h2>
+    <p class="note">Your last 10 sample numbers, saved in this browser only.</p>
+    <div id="history"></div>
+    <div class="buttons"><button id="clear" class="danger">Clear list</button></div>
+  </div>
+
+  <div class="card">
+    <h2>How it will work</h2>
+    <p>1. Choose a country.</p>
+    <p>2. Get a temporary number.</p>
+    <p>3. Read incoming messages in your inbox.</p>
+    <p class="note">Real numbers are not available yet.</p>
+  </div>
+
+  <div class="card">
+    <h2>Planned features</h2>
+    <ul>
+      <li>Temporary numbers from several countries</li>
+      <li>SMS inbox in your browser, with no app to install</li>
+      <li>Price shown before you pay</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>What you could use it for</h2>
+    <ul>
+      <li>Keeping your personal number private</li>
+      <li>Testing SMS messages from your own website or app</li>
+      <li>Short sign-ups you don't need to recover later, where the site allows it</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Questions</h2>
+    <details><summary>Can I receive real SMS now?</summary><p>No. This is a demo with samples only.</p></details>
+    <details><summary>Will it be free?</summary><p>The demo is free. Real numbers may cost money, and prices are not decided.</p></details>
+    <details><summary>Can I use the same number again?</summary><p>Do not count on it. Temporary numbers may change.</p></details>
+    <details><summary>Will every app accept the numbers?</summary><p>No. Some apps block temporary or virtual numbers.</p></details>
+  </div>
+
+  <div class="card">
+    <h2>Privacy and safety</h2>
+    <p>This demo sends nothing to a server. Your sample numbers stay in your browser.</p>
+    <p>When real numbers arrive, do not use them for banking, account recovery or private codes.</p>
+  </div>
+
+  <footer>&copy; 2026 KING Number</footer>
 </main>
 
-<footer>
-  © 2026 KING Number. All rights reserved.
-</footer>
-
 <script>
-  function showSelection() {
-    const country = document.getElementById("country").value;
-    const status = document.getElementById("status");
+// X marks a random digit. These are reserved or masked patterns, not real numbers.
+const COUNTRIES = {
+  "United States": "+1 202 555 01XX",
+  "United Kingdom": "+44 7700 900XXX",
+  "Canada": "+1 613 555 01XX",
+  "Pakistan": "+92 300 ***** XX",
+  "Germany": "+49 171 39200XX",
+  "France": "+33 6 39 98 XX XX"
+};
+const $ = id => document.getElementById(id);
+let numbers = [];
+let current = "";
+try {
+  const stored = JSON.parse(localStorage.getItem("kingnumber-history"));
+  if (Array.isArray(stored)) numbers = stored;
+} catch (e) {}
 
-    if (!country) {
-      status.textContent = "Please select a country first.";
-      return;
-    }
+function save() {
+  try { localStorage.setItem("kingnumber-history", JSON.stringify(numbers)); } catch (e) {}
+}
+function note(box, text) {
+  const p = document.createElement("p");
+  p.className = "note";
+  p.textContent = text;
+  box.replaceChildren(p);
+}
+function choose(number) {
+  current = number;
+  $("number").value = number;
+  $("copy").disabled = $("send").disabled = false;
+  note($("inbox"), "No messages yet. Press \"Show sample SMS\".");
+  $("status").textContent = "";
+}
+function showHistory() {
+  $("clear").parentElement.style.display = numbers.length ? "flex" : "none";
+  if (!numbers.length) return note($("history"), "No numbers yet.");
+  $("history").replaceChildren(...numbers.map(n => {
+    const b = document.createElement("button");
+    b.className = "item";
+    b.textContent = n;
+    b.onclick = () => choose(n);
+    return b;
+  }));
+}
 
-    status.textContent =
-      country + " selected. Number-provider connection is coming soon.";
+for (const name of Object.keys(COUNTRIES)) $("country").add(new Option(name));
+note($("inbox"), "Get a sample number first.");
+showHistory();
+
+$("get").onclick = () => {
+  const n = COUNTRIES[$("country").value].replace(/X/g, () => Math.floor(Math.random() * 10));
+  numbers = [n, ...numbers.filter(x => x !== n)].slice(0, 10);
+  save(); showHistory(); choose(n);
+};
+$("send").onclick = () => {
+  const box = document.createElement("div");
+  box.className = "item";
+  box.textContent = "KING Number (sample): Hello! This is how a message will look.";
+  $("inbox").replaceChildren(box);
+};
+$("copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(current);
+    $("status").textContent = "Sample number copied.";
+  } catch (e) {
+    $("number").select();
+    $("status").textContent = "Press and hold (or Ctrl+C) to copy.";
   }
+};
+$("clear").onclick = () => {
+  if (confirm("Clear your saved numbers?")) { numbers = []; save(); showHistory(); }
+};
 </script>
-
 </body>
 </html>
