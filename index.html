@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KING Number - Temporary SMS</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b1220;
+      color: #f8fafc;
+    }
+    header {
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #111c30;
+      border-bottom: 1px solid #26344a;
+    }
+    .logo { font-size: 25px; font-weight: bold; }
+    .logo span { color: #38bdf8; }
+    .hero {
+      text-align: center;
+      padding: 65px 20px 35px;
+    }
+    .hero h1 { font-size: 38px; margin-bottom: 12px; }
+    .hero p { color: #aab8cc; line-height: 1.6; }
+    .container {
+      max-width: 850px;
+      margin: auto;
+      padding: 20px;
+    }
+    .panel {
+      background: #162238;
+      border: 1px solid #293b56;
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 22px;
+    }
+    h2 { margin-top: 0; font-size: 21px; }
+    select, button {
+      padding: 13px;
+      border-radius: 8px;
+      border: 0;
+      font-size: 15px;
+    }
+    select {
+      width: 100%;
+      margin: 12px 0;
+      background: #0b1220;
+      color: white;
+      border: 1px solid #34445e;
+    }
+    button {
+      background: #0284c7;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover { background: #0369a1; }
+    .number {
+      font-size: 23px;
+      font-weight: bold;
+      color: #38bdf8;
+      margin: 15px 0;
+    }
+    .muted { color: #9aabc1; line-height: 1.6; }
+    .message {
+      background: #0b1220;
+      padding: 15px;
+      border-radius: 9px;
+      color: #aab8cc;
+      margin-top: 15px;
+    }
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #8291a8;
+    }
+    @media(max-width: 600px) {
+      .hero h1 { font-size: 29px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">KING <span>NUMBER</span></div>
+  <div>Temporary SMS</div>
+</header>
+
+<section class="hero">
+  <h1>Temporary Phone Numbers</h1>
+  <p>Explore the KING Number SMS platform.</p>
+</section>
+
+<main class="container">
+  <section class="panel">
+    <h2>🌍 Choose a Country</h2>
+    <select id="country">
+      <option value="">Select a country</option>
+      <option>United States</option>
+      <option>United Kingdom</option>
+      <option>Canada</option>
+      <option>Pakistan</option>
+      <option>Germany</option>
+      <option>France</option>
+    </select>
+    <button onclick="showSelection()">Continue</button>
+    <p id="status" class="muted"></p>
+  </section>
+
+  <section class="panel">
+    <h2>📱 Your SMS Inbox</h2>
+    <p class="muted">
+      Connect an authorized SMS provider to receive messages
+      on real phone numbers.
+    </p>
+    <div class="message" id="inbox">
+      No SMS messages yet. This is a website preview.
+    </div>
+    <p class="muted">
+      Real numbers and messages are not connected yet.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>🔒 Privacy & Safety</h2>
+    <p class="muted">
+      Never use temporary numbers for sensitive accounts,
+      banking, or private verification codes. Do not share
+      messages or codes belonging to other people.
+    </p>
+  </section>
+</main>
+
+<footer>
+  © 2026 KING Number. All rights reserved.
+</footer>
+
+<script>
+  function showSelection() {
+    const country = document.getElementById("country").value;
+    const status = document.getElementById("status");
+
+    if (!country) {
+      status.textContent = "Please select a country first.";
+      return;
+    }
+
+    status.textContent =
+      country + " selected. Number-provider connection is coming soon.";
+  }
+</script>
+
+</body>
+</html>
