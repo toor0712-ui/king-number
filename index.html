@@ -12,6 +12,9 @@
   body { font-family: system-ui, sans-serif; background: #0d0f2b; color: #eef; padding: 24px 16px; line-height: 1.5; }
   main { max-width: 720px; margin: 0 auto; }
   h1 { text-align: center; font-size: 2.2rem; }
+  #translate { position: absolute; top: 12px; right: 16px; }
+  #translate select { padding: 8px 10px; border-radius: 8px; border: 1px solid #34387a; background: #181b45; color: #fff; }
+  h1 { padding-top: 32px; }
   h1 img { vertical-align: middle; border-radius: 10px; }
   h1 span { color: #a970ff; }
   h2 { font-size: 1.3rem; margin-bottom: 8px; }
@@ -40,20 +43,21 @@
 </head>
 <body>
 <main>
+  <div id="translate"></div>
   <h1><img src="number-icon-192.png" alt="" width="48" height="48"> KING <span>Number</span></h1>
   <p class="sub">Temporary phone numbers for SMS</p>
   <p class="demo"><strong>Demo only.</strong> These numbers and messages are samples. They cannot receive real SMS.</p>
 
   <div class="card">
     <select id="country" aria-label="Country"></select>
-    <input id="number" readonly placeholder="Your sample number" aria-label="Sample number">
+    <input id="number" class="notranslate" translate="no" readonly placeholder="Your sample number" aria-label="Sample number">
     <div class="buttons">
       <button id="get">Get sample number</button>
       <button id="copy" disabled>Copy</button>
       <button id="send" disabled>Show sample SMS</button>
       <button id="qrButton" disabled>QR code</button>
     </div>
-    <div id="qr"></div>
+    <div id="qr" class="notranslate" translate="no"></div>
     <p class="note" id="status" role="status"></p>
   </div>
 
@@ -65,7 +69,7 @@
   <div class="card">
     <h2>My numbers</h2>
     <p class="note">Your last 10 sample numbers, saved in this browser only.</p>
-    <div id="history"></div>
+    <div id="history" class="notranslate" translate="no"></div>
     <div class="buttons"><button id="clear" class="danger">Clear list</button></div>
   </div>
 
@@ -105,7 +109,7 @@
 
   <div class="card">
     <h2>Privacy and safety</h2>
-    <p>Your sample numbers stay in your browser. QR codes are made in your browser using code loaded from cdnjs (Cloudflare), which may receive technical information such as your IP address.</p>
+    <p>Your sample numbers stay in your browser. QR codes are made in your browser using code loaded from cdnjs (Cloudflare), which may receive technical information such as your IP address. The language menu comes from GTranslate; if you choose a language, page text may be sent to translation services.</p>
     <p>When real numbers arrive, do not use them for banking, account recovery or private codes.</p>
   </div>
 
@@ -208,5 +212,13 @@ $("clear").onclick = () => {
   if (confirm("Clear your saved numbers?")) { numbers = []; save(); showHistory(); }
 };
 </script>
+<script>
+window.gtranslateSettings = {
+  default_language: "en",
+  wrapper_selector: "#translate",
+  languages: "en ur hi ar bn pa ps sd fa tr id ms zh-CN zh-TW ja ko vi th tl ta te mr gu kn ml ne si my km lo es pt fr de it nl pl ru uk ro el cs sk hu bg sr hr sl sv no da fi et lv lt is ga cy sq mk bs mt eu ca gl be ka hy az kk uz ky tg mn iw yi sw am ha ig yo zu xh so af mg".split(" ")
+};
+</script>
+<script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
 </body>
 </html>
